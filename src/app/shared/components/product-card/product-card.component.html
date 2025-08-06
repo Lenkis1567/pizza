@@ -1,0 +1,17 @@
+   <div class="product"> <!-- *isChicken="product.description"--> 
+        <div class="product-image" *ngIf="product.image; else defaultImageblock">
+            <img src="{{product.image}}">
+        </div>
+        <ng-template #defaultImageblock> 
+            <div class="product-image" >
+                <img src="assets/images/pizzzzza.png" style="max-width: 100%; max-height: 100%">
+            </div>
+        </ng-template>
+        <custom-title [title]="product.title | uppercase"></custom-title>  <!-- через пайп-->
+        <div class="product-text"> {{product.description | wordUpper:['сыр', 'томат']}}</div>
+        <div class="product-action" #elem>
+            <!-- <button class="btn btn-add-to-cart" (click)="addProductToCart()">В корзину</button>  -->
+           <a class="btn btn-add-to-cart" [routerLink]="['/order']" [queryParams]="{product: product.title}">В корзину</a>
+            <a class="btn btn-add-to-cart btn-white" [routerLink] = "['/products', product.id]">В корзину</a> 
+        </div>
+    </div>
